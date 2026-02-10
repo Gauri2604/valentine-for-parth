@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.card {
+  background: white;
+  max-width: 420px;
+  width: 100%;
+  padding: 26px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #c9184a;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #444;
+  font-size: 1rem;
+  margin-bottom: 18px;
+}
+
+/* Typed text */
+#typed {
+  font-size: 1.05rem;
+  color: #555;
+  min-height: 48px;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  margin: 20px 0;
+}
+
+.carousel img {
+  width: 100%;
+  border-radius: 16px;
+  display: none;
+}
+
+.carousel img.active {
+  display: block;
+}
+
+/* Buttons */
+.buttons {
+  position: relative;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 10px 20px rgba(255,77,109,0.4);
+}
+
+.no {
+  background: #ffe5ec;
+  color: #c9184a;
+  position: absolute;
+}
+
+/* Result */
+.result {
+  display: none;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: #c9184a;
+}
+
+/* Final GIF */
+.final-gif {
+  display: none;
+  margin-top: 20px;
+}
+
+.final-gif img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+/* Heart rain */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 22px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3"></audio>
+
+<div class="card">
+  <h1>Hey Sunshine ❤️</h1>
+
+  <div id="typed"></div>
+
+  <!-- Carousel -->
+  <div class="carousel">
+    <img src="photo1.jpg" class="active">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+  </div>
+
+  <h1>Will you be my Valentine Parth ji?</h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💖</button>
+    <button class="no" id="noBtn">No 😏</button>
+  </div>
+
+  <div class="result" id="result">
+    I knew it, Good for you 😏❤️
+  </div>
+
+  <div class="final-gif" id="finalGif">
+    <img src="final.gif" alt="love gif">
+  </div>
+</div>
+
+<script>
+/* Typed text */
+const text = [
+  "I’ve been meaning to ask you something…",
+  "You add sunshine to my days and love to my life.",
+  "You are my favourite person Parthaa :), you are home.",
+  "So here it is…"
+];
+let index = 0, char = 0;
+
+function typeText() {
+  if (char < text[index].length) {
+    document.getElementById("typed").innerHTML += text[index].charAt(char);
+    char++;
+    setTimeout(typeText, 50);
+  } else {
+    setTimeout(() => {
+      document.getElementById("typed").innerHTML = "";
+      char = 0;
+      index = (index + 1) % text.length;
+      typeText();
+    }, 1200);
+  }
+}
+typeText();
+
+/* Carousel */
+let current = 0;
+const images = document.querySelectorAll(".carousel img");
+
+setInterval(() => {
+  images[current].classList.remove("active");
+  current = (current + 1) % images.length;
+  images[current].classList.add("active");
+}, 2500);
+
+/* No button runs away */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.top = Math.random() * 150 + "px";
+  noBtn.style.left = Math.random() * 200 + "px";
+});
+
+/* Yes button */
+function sayYes() {
+  document.getElementById("result").style.display = "block";
+  document.getElementById("finalGif").style.display = "block";
+  document.getElementById("music").play();
+  startHearts();
+}
+
+/* Hearts */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
